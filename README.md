@@ -23,6 +23,7 @@ a local address.
 
 For Supabase auth, set the Site URL in the Supabase dashboard to your production Vercel
 domain and add these redirect URLs:
+-name the changes
 
 - your production app URL, for example `https://your-app.vercel.app/**`
 - `http://localhost:3000/**` for local development
