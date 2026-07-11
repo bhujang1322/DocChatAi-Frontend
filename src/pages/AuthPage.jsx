@@ -5,6 +5,7 @@ import { Bot, Globe, Lock, Mail, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { getAppUrl } from "@/lib/appUrl"
 import supabase from "@/lib/supabase"
 
 export function AuthPage({ onAuthenticated }) {
@@ -83,11 +84,10 @@ export function AuthPage({ onAuthenticated }) {
     setLoading(true)
 
     try {
-      const redirectTo = `${window.location.origin}/`
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo,
+          redirectTo: getAppUrl(),
         },
       })
 

@@ -1,7 +1,9 @@
-import axios from "axios";
+import axios from "axios"
 
-const api =  axios.create({
-    baseURL: "https://doc-chat-ai-backend.vercel.app/"
-});
+import { getApiBaseUrl } from "@/lib/apiBaseUrl"
 
-export default api;
+const api = axios.create({
+  baseURL: getApiBaseUrl(),
+})
+
+export default api

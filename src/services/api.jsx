@@ -1,9 +1,9 @@
 import axios from "axios"
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "https://doc-chat-ai-backend.vercel.app/"
+import { getApiBaseUrl } from "@/lib/apiBaseUrl"
 
 const api = axios.create({
-  baseURL: apiBaseUrl,
+  baseURL: getApiBaseUrl(),
 })
 
 export default api
